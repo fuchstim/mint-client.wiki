@@ -28,4 +28,4 @@ const client = new MintClient({
 });
 ```
 
-See [here](TODO) for all available client methods.
+See [here](https://github.com/fuchstim/mint-client/wiki/Client-Methods) for all available client methods.
