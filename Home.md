@@ -7,7 +7,7 @@ To install the mint-client library, run `npm install --save @ftim/mint-client`
 ## Usage
 
 The MintClient constructor takes the following options:
-- `username`, required; The email address associated with your Intuit account
+- `username`, required; The username or email address associated with your Intuit account
 - `password`, required; The password for your Intuit account
 - `mfaInputProvider`, required; See [here](https://github.com/fuchstim/mint-client/wiki/Client-Constructor-Options#mfainputprovider) for more information
 - `sessionStore`, optional; See [here](https://github.com/fuchstim/mint-client/wiki/Client-Constructor-Options#sessionstore) for more information
