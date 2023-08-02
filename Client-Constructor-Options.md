@@ -1,5 +1,5 @@
 ## `username`
-**required;** The email used to sign into your Intuit account
+**required;** The username or email used to sign into your Intuit account
 
 ## `password`
 **required;** The password used to sign into your Intuit account
