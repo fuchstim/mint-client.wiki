@@ -1,7 +1,7 @@
 ## `CAPTCHA_TOKEN`
 Sometimes, Intuit requires you to solve a captcha before continuing the authentication procedure. To acquire the required token, you have two options:
 
-### 1. Use the included `requestCaptchaToken` helper
+### 1. Use the included `CaptchaOTPProvider`
 This spins up a lightweight express server on a specified host and port, serving the captcha page and intercepting the response callback. The following options are supported:
 - `timeoutMs`, optional (default: `60,000`); the authentication procedure will fail if no successful callback is received within this timeframe
 - `port`, optional (default: `8080`); the port on which the captcha page will be served
@@ -17,10 +17,10 @@ A valid captcha page URL might be: `https://accounts.intuit.com/recaptcha-native
 
 
 ## `TOTP`
-If you configured TOTP on your Intuit account, you can generate this token using the secret generated during setup (e.g. using the [totp-generator library](https://www.npmjs.com/package/totp-generator)).
+If you configured TOTP on your Intuit account, you can generate this token using the secret generated during setup and the included `TOTPProvider`.
 
 ## `SMS_OTP`
 mint-client will automatically request the token to be sent to the primary number configured on your Intuit account. Retrieval and input of this code can be manual, or automated using a Twilio number.
 
 ## `EMAIL_OTP`
-mint-client will automatically request the token to be sent to the email address configured on your Intuit account. Retrieval and input of this code can be manual or automated using e.g. the [imap library](https://www.npmjs.com/package/imap)
+mint-client will automatically request the token to be sent to the email address configured on your Intuit account. Retrieval and input of this code can be automated using the included `EmailOTPProvider`.
