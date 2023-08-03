@@ -9,22 +9,27 @@ To install the mint-client library, run `npm install --save @ftim/mint-client`
 The MintClient constructor takes the following options:
 - `username`, required; The username or email address associated with your Intuit account
 - `password`, required; The password for your Intuit account
-- `mfaInputProvider`, required; See [here](https://github.com/fuchstim/mint-client/wiki/Client-Constructor-Options#mfainputprovider) for more information
+- `otpProviders`, required; See [here](https://github.com/fuchstim/mint-client/wiki/Client-Constructor-Options#otpproviders) for more information
 - `sessionStore`, optional; See [here](https://github.com/fuchstim/mint-client/wiki/Client-Constructor-Options#sessionstore) for more information
 
 ```typescript
-import prompts from 'prompts';
-import MintClient from "@ftim/mint-client";
+import MintClient, { EOTPType, OTPProviders } from '@ftim/mint-client';
 
 const client = new MintClient({
-  username: 'supersaver@gmail.com',
+  username: 'supersaver',
   password: 'supersecurepassword',
-  mfaInputProvider: type => prompts({
-    type: 'text',
-    name: 'value',
-    message: `Enter ${type} token:`
-  })
-    .then(({ value }) => value),
+  otpProviders: {
+    [EOTPType.CAPTCHA_TOKEN]: new OTPProviders.CaptchaOTPProvider(),
+    [EOTPType.TOTP]: new OTPProviders.TOTPProvider('TOTPSECRET'),
+    [EOTPType.EMAIL_OTP]: new OTPProviders.EmailOTPProvider({
+      host: 'imap.gmail.com',
+      port: 993,
+      auth: {
+        user: 'supersaver@gmail.com',
+        pass: 'supersecurepassword',
+      },
+    }),
+  },
 });
 ```
 
